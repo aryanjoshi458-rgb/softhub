@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Downloads | Soft-Hub</title>
+    <!-- Include FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">
+                <div class="logo-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span class="logo-text">Soft-<span class="logo-highlight">Hub</span></span>
+            </a>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search software...">
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/all-software">All Software</a>
+            <a href="/categories">Categories</a>
+            <a href="/orders">My Orders</a>
+        </div>
+        <div class="nav-right">
+            <div class="cart-icon" id="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <button class="btn-login" id="loginBtn" onclick="document.getElementById('loginModalOverlay').classList.add('active')">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Container -->
+    <div class="container dashboard-layout" style="margin-top: 40px; margin-bottom: 60px;">
+        
+        <!-- Left Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-title-row">
+                <h3 class="sidebar-title">My Account</h3>
+                <button class="sidebar-toggle-btn" onclick="document.querySelector('.dashboard-layout').classList.toggle('mini-sidebar')">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+
+                <li><a href="/orders"><i class="fa-solid fa-box-open"></i> <span>My Orders</span></a></li>
+                <li><a href="/downloads" class="active"><i class="fa-solid fa-download"></i> <span>My Downloads</span></a></li>
+                <li><a href="/licenses"><i class="fa-solid fa-key"></i> <span>Licenses</span></a></li>
+                <li><a class="disabled-link"><i class="fa-solid fa-location-dot"></i> <span>My Addresses</span></a></li>
+                <li><a href="/payment-methods"><i class="fa-regular fa-credit-card"></i> <span>Payment Methods</span></a></li>
+                <li><a class="disabled-link"><i class="fa-solid fa-gear"></i> <span>Account Settings</span></a></li>
+                <li><a href="/support-tickets"><i class="fa-solid fa-headset"></i> <span>Support Tickets</span></a></li>
+            </ul>
+            <div class="sidebar-help">
+                <div class="help-header">
+                    <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div class="help-text">
+                        <h4>Need Help?</h4>
+                        <p>We're here to help you.</p>
+                    </div>
+                </div>
+                <a href="/contact" class="btn-help">Contact Support</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-content" id="downloads-dashboard-content">
+            <!-- Dynamic content injected by home.js -->
+        </main>
+
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <div class="logo-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="logo-text" style="color: white;">Soft-<span class="logo-highlight">Hub</span></span>
+                </a>
+                <p>Soft-Hub is your one-stop destination for premium software. Safe downloads, genuine licenses and excellent support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/all-software">All Software</a></li>
+                    <li><a href="/categories">Categories</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Windows</a></li>
+                    <li><a href="#">Office</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Multimedia</a></li>
+                    <li><a href="#">Developer Tools</a></li>
+                    <li><a href="#">Utilities</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="/orders">My Orders</a></li>
+                    <li><a href="#">License Verification</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Support Center</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Subscribe to our newsletter</h4>
+                <p>Get the latest deals & updates.</p>
+                <div style="display: flex; gap: 10px; margin-top: 15px; margin-bottom: 25px;">
+                    <input type="email" placeholder="Enter your email" style="padding: 10px; border-radius: 6px; border: 1px solid var(--border); flex: 1; background: rgba(255,255,255,0.1); color: white;">
+                    <button style="padding: 10px 20px; border-radius: 6px; background: var(--primary); color: white; border: none; font-weight: 600; cursor: pointer;">Subscribe</button>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 10px; font-size: 14px;">We accept</h4>
+                    <div style="display: flex; gap: 15px; font-size: 24px;">
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        <i class="fa-brands fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Soft-Hub. All rights reserved.</p>
+            <div style="display: flex; gap: 30px; font-size: 13px;">
+                <span><i class="fa-solid fa-shield-check" style="margin-right: 5px;"></i> 100% Secure Checkout</span>
+                <span><i class="fa-solid fa-lock" style="margin-right: 5px;"></i> SSL Encrypted</span>
+            </div>
+            <p>Made with <i class="fa-solid fa-heart" style="color: #ef4444;"></i> in India</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Cart (<span id="cart-count">0</span>)</h2>
+                <button class="cart-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be injected here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total Amount</span>
+                    <span id="cart-total-price">₹0</span>
+                </div>
+                <button class="btn-checkout" onclick="proceedToCheckout()"><i class="fa-solid fa-lock"></i> Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="modal-overlay" id="loginModalOverlay">
+        <div class="login-modal">
+            <button class="close-modal" id="closeLoginModal"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="login-tabs">
+                <button class="login-tab active" data-target="userForm">User</button>
+                <button class="login-tab" data-target="adminForm">Admin</button>
+            </div>
+
+            <div class="login-header">
+                <h2 id="loginTitle">Welcome to Soft-Hub</h2>
+                <p id="loginSubtitle">Enter mobile number to continue</p>
+            </div>
+
+            <div class="form-container">
+                <!-- User Form -->
+                <form id="userForm" class="login-form active-form">
+                    <div class="phone-input-wrapper floating-group" id="phoneGroup">
+                        <input type="tel" id="mobileNumber" class="mobile-input-new" placeholder=" " maxlength="10"
+                            required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        <label class="floating-label" id="phoneLabel">Mobile Number</label>
+                    </div>
+                    <button type="submit" class="full-width-btn">Continue</button>
+                </form>
+
+                <!-- Admin Form -->
+                <form id="adminForm" class="login-form hidden-form">
+                    <div class="input-wrapper floating-group">
+                        <input type="text" id="adminId" class="custom-input" placeholder=" " required>
+                        <label class="floating-label admin-label">Username</label>
+                    </div>
+                    <div class="input-wrapper floating-group" style="margin-top: 20px;">
+                        <input type="password" id="adminPassword" class="custom-input" placeholder=" " required>
+                        <label class="floating-label admin-label">Password</label>
+                    </div>
+                    <button type="submit" class="full-width-btn"
+                        style="background: var(--navy); margin-top: 10px;">Login as Admin</button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <p>By continuing, you agree to Soft-Hub's <a href="/privacy">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script src="/js/home.js"></script>
+</body>
+</html>

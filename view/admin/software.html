@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Software | SoftHub Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/admin-common.css">
+    <link rel="stylesheet" href="/css/admin/software.css">
+    <script>
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <a href="/view/admin/dashboard.html" class="sidebar-header" style="text-decoration:none;">
+            <div class="admin-logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="admin-logo-text">Soft-<span class="admin-logo-highlight">Hub</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="/view/admin/dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+            <a href="/view/admin/software.html" class="nav-item active">
+                <i class="fa-solid fa-box-open"></i> <span>Software</span>
+            </a>
+            <a href="/view/admin/discounts.html" class="nav-item">
+                <i class="fa-solid fa-tags"></i> <span>Discounts</span>
+            </a>
+            <a href="/view/admin/reviews.html" class="nav-item">
+                <i class="fa-solid fa-star"></i> <span>Reviews</span>
+            </a>
+            <a href="/view/admin/orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> <span>Orders</span>
+            </a>
+            <a href="/view/admin/tickets.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i> <span>Tickets</span>
+            </a>
+            <a href="/view/admin/users.html" class="nav-item">
+                <i class="fa-solid fa-users"></i> <span>Users</span>
+            </a>
+            <a href="/view/admin/settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/view/user/home.html" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search software...">
+            </div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </div>
+            </div>
+            <div class="topbar-profile">
+                    <div class="profile-info">
+                        <div class="profile-name">Super Admin</div>
+                        <div class="profile-role">Manage System</div>
+                    </div>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+            <div class="page-header">
+                <h1 class="page-title">Software Management</h1>
+                <button class="btn-primary" id="addSoftwareBtn"><i class="fa-solid fa-plus"></i> Add New Software</button>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Icon</th>
+                            <th>Software Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="softwareTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Software Modal -->
+    <div class="modal-overlay" id="softwareModal">
+        <div class="modal-content large-modal" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--admin-border); max-width: 900px; padding: 0; overflow: hidden;">
+            <div class="modal-header" style="background: var(--admin-white); padding: 25px 35px; border-bottom: 1px solid var(--admin-border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;">
+                <h2 class="modal-title" id="modalTitle" style="margin: 0; color: var(--admin-sidebar); font-size: 22px; font-weight: 700;">Add New Software</h2>
+                <button class="close-modal" id="closeSoftwareModal" style="background: transparent; border: none; font-size: 20px; color: var(--admin-text-light); cursor: pointer; transition: 0.2s;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="softwareForm" class="admin-form" style="padding: 35px; max-height: calc(100vh - 150px); overflow-y: auto; background: #fafbfc;">
+                <input type="hidden" id="swId" value="">
+                
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <h3 style="margin-top:0; color: var(--admin-primary); font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fa-regular fa-image"></i> Media & Identity</h3>
+                    <div class="form-grid">
+                        <div class="full-width" style="display: flex; flex-direction: row; gap: 20px; grid-column: 1 / -1;">
+                            <div class="form-floating" style="flex: 1;">
+                                <input type="url" id="swIconUrl" placeholder=" " style="width: 100%;">
+                                <label>Icon Image URL (Primary)</label>
+                            </div>
+                            <div class="form-floating" style="flex: 1;">
+                                <input type="text" id="swIconColor" placeholder=" ">
+                                <label>Icon Background Color (Hex)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="full-width" style="display: flex; flex-direction: row; gap: 20px; grid-column: 1 / -1; margin-top: 15px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label style="font-size: 13px; color: var(--admin-text-light); margin-bottom: 6px; display:block; font-weight:500;">Upload Local Icon (Fallback)</label>
+                                <input type="file" id="swIconFile" accept="image/*" style="width: 100%; padding: 10px 15px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--admin-primary)'" onmouseout="this.style.borderColor='#cbd5e1'">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label style="font-size: 13px; color: var(--admin-text-light); margin-bottom: 6px; display:block; font-weight:500;">Gallery Images (Max 5)</label>
+                                <input type="file" id="swImageFiles" accept="image/*" multiple style="width: 100%; padding: 10px 15px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--admin-primary)'" onmouseout="this.style.borderColor='#cbd5e1'">
+                            </div>
+                        </div>
+
+                        <div class="form-floating full-width" style="grid-column: 1 / -1; margin-top: 15px;">
+                            <input type="text" id="swIconText" placeholder=" ">
+                            <label>Fallback Emoji / Text</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <h3 style="margin-top:0; color: var(--admin-primary); font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-circle-info"></i> Basic Information</h3>
+                    <div class="form-grid">
+                        <div class="form-floating">
+                            <input type="text" id="swName" required placeholder=" ">
+                            <label>Software Name</label>
+                        </div>
+                        <div class="form-floating">
+                            <select id="swCategory" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="Data-Management">Data Management</option>
+                                <option value="Billing">Billing</option>
+                                <option value="Windows">Windows</option>
+                                <option value="Security">Security</option>
+                                <option value="Office">Office</option>
+                                <option value="Multimedia">Multimedia</option>
+                                <option value="Developer Tools">Developer Tools</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Design">Design</option>
+                            </select>
+                            <label>Category</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="text" id="swBadge" placeholder=" ">
+                            <label>Badge</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="number" step="0.1" id="swRating" placeholder=" " min="0" max="5">
+                            <label>Rating</label>
+                        </div>
+                        <div class="form-floating" style="grid-column: 1 / -1;">
+                            <input type="number" id="swReviews" placeholder=" ">
+                            <label>Total Reviews Count</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <h3 style="margin-top:0; color: var(--admin-primary); font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-tag"></i> Pricing Details</h3>
+                    <div class="form-grid">
+                        <div class="form-floating">
+                            <input type="number" id="swPrice" required placeholder=" ">
+                            <label>Current Offer Price (₹)</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="number" id="swOriginalPrice" placeholder=" ">
+                            <label>Original MRP (₹)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <h3 style="margin-top:0; color: var(--admin-primary); font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-microchip"></i> Specifications</h3>
+                    <div class="form-grid">
+                        <div class="form-floating">
+                            <input type="text" id="swVersion" placeholder=" ">
+                            <label>Software Version</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="text" id="swLicense" placeholder=" ">
+                            <label>License Type</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="text" id="swSize" placeholder=" ">
+                            <label>Download Size</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="text" id="swLang" placeholder=" ">
+                            <label>Supported Language</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <h3 style="margin-top:0; color: var(--admin-primary); font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-align-left"></i> Content & Requirements</h3>
+                    <div class="form-grid">
+                        <div class="form-floating full-width" style="grid-column: 1 / -1;">
+                            <textarea id="swDesc" rows="3" required placeholder=" "></textarea>
+                            <label>Short Product Description</label>
+                        </div>
+                        <div class="form-floating full-width" style="grid-column: 1 / -1;">
+                            <textarea id="swBullets" rows="4" placeholder=" "></textarea>
+                            <label>Key Features (One feature per line)</label>
+                        </div>
+                        <div class="form-floating">
+                            <textarea id="swReqWin" rows="4" placeholder=" "></textarea>
+                            <label>Windows Requirements</label>
+                        </div>
+                        <div class="form-floating">
+                            <textarea id="swReqMac" rows="4" placeholder=" "></textarea>
+                            <label>Mac Requirements</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions" style="position: sticky; bottom: -35px; background: #fafbfc; padding: 20px 0 0 0; border-top: 1px solid var(--admin-border); display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                    <button type="button" class="btn-secondary" id="cancelSoftwareBtn" style="padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid var(--admin-border); background: white; color: var(--admin-text); transition: 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='white'">Cancel</button>
+                    <button type="submit" class="btn-primary" style="padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; background: var(--admin-primary); color: white; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); transition: 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">Save Software</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Specific Script -->
+    <script src="/js/admin/software.js"></script>
+    <script src="/js/admin/admin-common.js"></script>
+</body>
+</html>

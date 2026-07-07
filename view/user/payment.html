@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Payment | Soft-Hub</title>
+    <!-- Include FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+
+<body>
+
+    <!-- Minimalist Checkout Navbar -->
+    <div class="checkout-navbar">
+        <a href="/" class="logo" style="text-decoration:none;">
+            <div class="logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+                <span class="logo-text" style="font-size: 18px;">Soft-<span class="logo-highlight">Hub</span></span>
+                <span style="font-size: 10px; color: var(--text-muted); margin-top:-4px;">Software for Everyone</span>
+            </div>
+        </a>
+
+        <div class="ch-secure-badge">
+            <i class="fa-solid fa-shield-check"></i> Secure Checkout
+        </div>
+
+        <div class="ch-trust-badges">
+            <div class="ch-trust-item">
+                <div class="ch-trust-icon green">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="ch-trust-text">
+                    <span class="ch-trust-title">100% Secure Checkout</span>
+                    <span class="ch-trust-subtitle" style="color: #10b981;">SSL Encrypted</span>
+                </div>
+            </div>
+            <div class="ch-trust-item">
+                <div class="ch-trust-icon blue">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="ch-trust-text">
+                    <span class="ch-trust-title">Need Help?</span>
+                    <span class="ch-trust-subtitle">Contact Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Progress Stepper -->
+        <div class="stepper-container">
+            <div class="stepper-line"></div>
+            <div class="step completed">
+                <div class="step-circle"><i class="fa-solid fa-cart-shopping" style="font-size:10px;"></i></div> Cart
+            </div>
+            <div class="step completed">
+                <div class="step-circle">2</div> Checkout
+            </div>
+            <div class="step active">
+                <div class="step-circle">3</div> Payment
+            </div>
+            <div class="step">
+                <div class="step-circle">4</div> Complete
+            </div>
+        </div>
+
+        <div class="payment-container">
+            <!-- Left Column: Forms -->
+            <div class="form-col">
+
+
+                <!-- Contact Information -->
+                <div class="ch-section">
+                    <div class="ch-section-header">
+                        <div class="header-icon-circle"><i class="fa-solid fa-user"></i></div> Contact Information
+                    </div>
+                    <div class="ch-section-body">
+                        <div class="grid-2" style="margin-bottom: 15px;">
+                            <div>
+                                <span class="contact-label">Mobile Number</span>
+                                <input type="text" class="contact-info-field" id="display-user-mobile" readonly
+                                    style="background: #f8fafc; color: var(--text-muted); cursor: not-allowed; margin-bottom: 0;">
+                            </div>
+                            <div>
+                                <span class="contact-label">Email Address <span style="color:#ef4444;">*</span></span>
+                                <input type="email" class="contact-info-field" placeholder="Enter your email"
+                                    id="user-email-input" style="margin-bottom: 0;" oninput="document.getElementById('continue-btn-container').style.display = this.value ? 'block' : 'none'">
+                            </div>
+                        </div>
+                        <div id="continue-btn-container" style="display:none; margin-bottom: 15px; text-align: right;">
+                            <button type="button" class="btn-primary" style="padding: 10px 20px; font-size: 14px; border-radius: 8px;" onclick="enablePaymentSection()">Continue to Payment</button>
+                        </div>
+                        <div class="contact-info-msg">
+                            <i class="fa-solid fa-circle-check"></i> We'll send your order details to this email
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-method-container" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s ease;">
+                <!-- Payment Method -->
+                <div class="ch-section">
+                    <div class="ch-section-header">
+                        <div class="header-icon-circle"><i class="fa-solid fa-credit-card"></i></div> Payment Method
+                    </div>
+
+                    <!-- Accordion Options -->
+                    <div class="pm-option" onclick="selectPayment(this, 'UPI')">
+                        <div class="pm-header">
+                            <div class="pm-left">
+                                <div class="pm-radio"></div>
+                                <div class="pm-icon" style="font-style: italic; font-weight:800;">UPI</div>
+                                <div class="pm-title-col">
+                                    <span class="pm-title">UPI</span>
+                                    <span class="pm-subtitle">Pay using any UPI app</span>
+                                </div>
+                            </div>
+                            <div class="pm-logos">
+                                <i class="fa-brands fa-google-pay"></i>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg"
+                                    width="20" height="20" style="margin: 0 5px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg"
+                                    width="30" height="10" style="margin-left: 5px;">
+                                <span>& more</span>
+                                <i class="fa-solid fa-chevron-down pm-chevron" style="margin-left: 10px;"></i>
+                            </div>
+                        </div>
+                        <div class="pm-body">
+                            <div class="form-group">
+                                <label
+                                    style="font-size:13px; font-weight:600; color:var(--navy); margin-bottom:8px; display:block;">Enter
+                                    your UPI ID</label>
+                                <input type="text" class="form-control" placeholder="username@bank">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pm-option" onclick="selectPayment(this, 'Credit / Debit Card')">
+                        <div class="pm-header">
+                            <div class="pm-left">
+                                <div class="pm-radio"></div>
+                                <div class="pm-icon" style="color:#f59e0b;"><i class="fa-solid fa-credit-card"></i>
+                                </div>
+                                <div class="pm-title-col">
+                                    <span class="pm-title">Credit / Debit Card</span>
+                                    <span class="pm-subtitle">Visa, Mastercard, Rupay & more</span>
+                                </div>
+                            </div>
+                            <div class="pm-logos">
+                                <i class="fa-brands fa-cc-visa" style="color:#1a1f71;"></i>
+                                <i class="fa-brands fa-cc-mastercard" style="color:#ff5f00;"></i>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/RuPay.svg" height="15"
+                                    style="margin: 0 5px;">
+                                <span>& more</span>
+                                <i class="fa-solid fa-chevron-down pm-chevron" style="margin-left: 10px;"></i>
+                            </div>
+                        </div>
+                        <div class="pm-body">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Card Number (0000 0000 0000 0000)"
+                                    maxlength="19">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Expiry Date (MM/YY)"
+                                        maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" class="form-control" placeholder="CVV (123)" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Name on Card">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pm-option" onclick="selectPayment(this, 'Net Banking')">
+                        <div class="pm-header">
+                            <div class="pm-left">
+                                <div class="pm-radio"></div>
+                                <div class="pm-icon" style="color:#3b82f6;"><i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div class="pm-title-col">
+                                    <span class="pm-title">Net Banking</span>
+                                    <span class="pm-subtitle">All major banks supported</span>
+                                </div>
+                            </div>
+                            <div class="pm-logos">
+                                <i class="fa-solid fa-chevron-down pm-chevron"></i>
+                            </div>
+                        </div>
+                        <div class="pm-body">
+                            <div class="form-group">
+                                <select class="form-control">
+                                    <option>Select your bank</option>
+                                    <option>State Bank of India</option>
+                                    <option>HDFC Bank</option>
+                                    <option>ICICI Bank</option>
+                                    <option>Axis Bank</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pm-option" onclick="selectPayment(this, 'Wallets')">
+                        <div class="pm-header">
+                            <div class="pm-left">
+                                <div class="pm-radio"></div>
+                                <div class="pm-icon" style="color:#2563eb;"><i class="fa-solid fa-wallet"></i></div>
+                                <div class="pm-title-col">
+                                    <span class="pm-title">Wallets</span>
+                                    <span class="pm-subtitle">Pay using popular wallets</span>
+                                </div>
+                            </div>
+                            <div class="pm-logos">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg"
+                                    width="30" height="10" style="margin-left: 5px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg"
+                                    width="20" height="20" style="margin: 0 5px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Amazon_Pay_logo.svg"
+                                    width="35" height="15" style="margin-left: 5px;">
+                                <span>& more</span>
+                                <i class="fa-solid fa-chevron-down pm-chevron" style="margin-left: 10px;"></i>
+                            </div>
+                        </div>
+                        <div class="pm-body">
+                            <div class="form-group">
+                                <p style="font-size:13px; color:var(--text-muted);">You will be redirected to the wallet
+                                    page to complete the payment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="secure-msg">
+                        <i class="fa-solid fa-lock"></i> Your payment information is 100% secure and encrypted
+                    </div>
+                </div>
+
+                <!-- Coupon -->
+                <div class="ch-section">
+                    <div class="ch-section-header no-border" style="padding-bottom: 15px;">
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <i class="fa-solid fa-ticket" style="transform: rotate(-45deg);"></i>
+                            <div style="display:flex; flex-direction:column;">
+                                <span style="font-size:14px; color:var(--navy); font-weight:700;">Have a coupon?</span>
+                                <span style="font-size:12px; color:var(--text-muted); font-weight:500;">Enter coupon
+                                    code to get discount</span>
+                            </div>
+                        </div>
+                        <div class="coupon-box" style="margin-left:auto;">
+                            <select class="form-control" id="couponInput" style="cursor: pointer; min-width: 220px; font-weight: 500;">
+                                <option value="">Select a coupon code</option>
+                                <option value="WELCOME10">WELCOME10 (10% Off)</option>
+                                <option value="FESTIVAL20">FESTIVAL20 (20% Off)</option>
+                                <option value="FLAT50">FLAT50 (₹50 Flat Off)</option>
+                            </select>
+                            <button class="btn-outline" onclick="applyCoupon()">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                </div> <!-- End of payment-method-container -->
+
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary-col" style="position: sticky; top: 20px;">
+                <div class="checkout-summary-card">
+                    <h3 class="summary-title">Order Summary</h3>
+
+                    <div id="checkout-items">
+                        <!-- Items injected here by JS -->
+                    </div>
+
+                    <div class="summary-totals">
+                        <div class="s-row">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">₹0</span>
+                        </div>
+                        <div class="s-row discount" id="discount-row" style="display:none;">
+                            <span>Discount (<span id="discount-code"></span>)</span>
+                            <span id="summary-discount">-₹0</span>
+                        </div>
+                        <div class="s-row" id="summary-tax-row" style="display:none;">
+                            <span>Tax (18% GST)</span>
+                            <span id="summary-tax">₹0</span>
+                        </div>
+
+                        <div class="s-total-row" id="summary-total-row" style="display:none;">
+                            <span class="s-total-label">Total Amount</span>
+                            <span class="s-total-amount" id="summary-total">₹0</span>
+                        </div>
+                        <div class="savings-badge" id="savings-badge" style="display:none;">
+                            🎉 You saved <span id="saved-amount">₹0</span> on this order!
+                        </div>
+                    </div>
+
+
+                </div>
+                
+                <div id="pay-button-container" style="display:none; flex-direction:column; align-items:center; margin-top: 20px;">
+                    <button class="btn-pay expand" onclick="processPayment(this)">
+                        <i class="fa-solid fa-lock"></i> <span id="btn-pay-text">Pay Securely ₹0</span>
+                        <span class="expand-icon expand-hover">
+                            <svg class="first" xmlns="http://www.w3.org/2000/svg" fill="#fff" viewBox="0 0 32 32" version="1.1">
+                                <path d="M8.489 31.975c-0.271 0-0.549-0.107-0.757-0.316-0.417-0.417-0.417-1.098 0-1.515l14.258-14.264-14.050-14.050c-0.417-0.417-0.417-1.098 0-1.515s1.098-0.417 1.515 0l14.807 14.807c0.417 0.417 0.417 1.098 0 1.515l-15.015 15.022c-0.208 0.208-0.486 0.316-0.757 0.316z" />
+                            </svg>
+                            <span class="loader"></span>
+                            <svg class="second" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                <path stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 5L8 15l-5-4" />
+                            </svg>
+                        </span>
+                    </button>
+                    <span class="pay-notice">You won't be charged until you review your order on the next page.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Checkout Footer -->
+    <footer style="background:var(--navy); padding: 20px 5%; margin-top:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+            <div style="color:white; font-size:12px; color:rgba(255,255,255,0.7);">
+                &copy; 2026 Soft-Hub. All rights reserved.
+            </div>
+            <div style="display:flex; gap:30px; font-size:12px; color:rgba(255,255,255,0.7);">
+                <span><i class="fa-solid fa-shield-check"></i> 100% Secure Checkout</span>
+                <span><i class="fa-solid fa-lock"></i> SSL Encrypted</span>
+                <span><i class="fa-solid fa-user-shield"></i> Privacy Protected</span>
+            </div>
+            <div style="color:rgba(255,255,255,0.7); font-size:12px;">
+                Made with <i class="fa-solid fa-heart" style="color:#ef4444;"></i> in India
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/home.js"></script>
+    <script src="/js/payment.js"></script>
+</body>
+
+</html>

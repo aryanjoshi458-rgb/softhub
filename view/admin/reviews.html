@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Reviews | SoftHub Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/admin-common.css">
+    <link rel="stylesheet" href="/css/admin/software.css">
+    <style>
+        .review-text { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rating-stars { color: #f59e0b; font-size: 12px; }
+        .helpful-stats { font-size: 12px; color: var(--text-muted); }
+    </style>
+    <script>
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-cube"></i> SoftHub Admin
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/view/admin/dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+            <a href="/view/admin/software.html" class="nav-item">
+                <i class="fa-solid fa-box-open"></i> <span>Software</span>
+            </a>
+            <a href="/view/admin/discounts.html" class="nav-item">
+                <i class="fa-solid fa-tags"></i> <span>Discounts</span>
+            </a>
+            <a href="/view/admin/reviews.html" class="nav-item active">
+                <i class="fa-solid fa-star"></i> <span>Reviews</span>
+            </a>
+            <a href="/view/admin/orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> <span>Orders</span>
+            </a>
+            <a href="/view/admin/tickets.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i> <span>Tickets</span>
+            </a>
+            <a href="/view/admin/users.html" class="nav-item">
+                <i class="fa-solid fa-users"></i> <span>Users</span>
+            </a>
+            <a href="/view/admin/settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/view/user/home.html" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search reviews...">
+            </div>
+            </div>
+            <div class="topbar-profile">
+                <div class="profile-info">
+                    <div class="profile-name">Super Admin</div>
+                    <div class="profile-role">Manage System</div>
+                </div>
+                <div class="profile-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+            <div class="page-header">
+                <h1 class="page-title">Reviews Management</h1>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Software</th>
+                            <th>Reviewer Name</th>
+                            <th>Rating</th>
+                            <th>Review Content</th>
+                            <th>Helpful Votes</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewsTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/admin/reviews.js"></script>
+    <script src="/js/admin/admin-common.js"></script>
+</body>
+</html>

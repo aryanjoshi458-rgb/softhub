@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Discounts | SoftHub Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/admin-common.css">
+    <link rel="stylesheet" href="/css/admin/software.css"> <!-- Reusing table and modal styles -->
+    <link rel="stylesheet" href="/css/admin/discounts.css">
+    <script>
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <a href="/view/admin/dashboard.html" class="sidebar-header" style="text-decoration:none;">
+            <div class="admin-logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="admin-logo-text">Soft-<span class="admin-logo-highlight">Hub</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="/view/admin/dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+            <a href="/view/admin/software.html" class="nav-item">
+                <i class="fa-solid fa-box-open"></i> <span>Software</span>
+            </a>
+            <a href="/view/admin/discounts.html" class="nav-item active">
+                <i class="fa-solid fa-tags"></i> <span>Discounts</span>
+            </a>
+            <a href="/view/admin/reviews.html" class="nav-item">
+                <i class="fa-solid fa-star"></i> <span>Reviews</span>
+            </a>
+            <a href="/view/admin/orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> <span>Orders</span>
+            </a>
+            <a href="/view/admin/tickets.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i> <span>Tickets</span>
+            </a>
+            <a href="/view/admin/users.html" class="nav-item">
+                <i class="fa-solid fa-users"></i> <span>Users</span>
+            </a>
+            <a href="/view/admin/settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/view/user/home.html" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search discounts...">
+            </div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </div>
+            </div>
+            <div class="topbar-profile">
+                    <div class="profile-info">
+                        <div class="profile-name">Super Admin</div>
+                        <div class="profile-role">Manage System</div>
+                    </div>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+            <div class="page-header">
+                <h1 class="page-title">Discount & Promo Codes</h1>
+                <button class="btn-primary" id="addPromoBtn"><i class="fa-solid fa-plus"></i> Create Promo Code</button>
+            </div>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Promo Code</th>
+                            <th>Discount</th>
+                            <th>Status</th>
+                            <th>Expiry Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="promoTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Promo Modal -->
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal-content" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--admin-border); max-width: 600px; padding: 0; overflow: hidden;">
+            <div class="modal-header" style="background: var(--admin-white); padding: 25px 35px; border-bottom: 1px solid var(--admin-border); display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="modal-title" id="modalTitle" style="margin: 0; color: var(--admin-sidebar); font-size: 22px; font-weight: 700;">Create Promo Code</h2>
+                <button class="close-modal" id="closePromoModal" style="background: transparent; border: none; font-size: 20px; color: var(--admin-text-light); cursor: pointer; transition: 0.2s;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="promoForm" class="admin-form" style="padding: 35px; background: #fafbfc;">
+                <div class="form-section" style="background: white; border-radius: 12px; padding: 25px; border: 1px solid var(--admin-border); margin-bottom: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <div class="form-grid">
+                        <div class="form-floating full-width" style="grid-column: 1 / -1;">
+                            <input type="text" id="pCode" required placeholder=" " style="text-transform: uppercase;">
+                            <label>Promo Code</label>
+                        </div>
+                        
+                        <div class="form-floating">
+                            <input type="number" id="pDiscount" required min="1" max="100" placeholder=" ">
+                            <label>Discount Value (%)</label>
+                        </div>
+
+                        <div class="form-floating">
+                            <input type="text" id="pExpiry" required placeholder=" " onfocus="(this.type='date')" onblur="(this.value === '' ? this.type='text' : this.type='date')">
+                            <label>Expiry Date</label>
+                        </div>
+
+                        <div class="form-floating full-width" style="grid-column: 1 / -1; margin-top: 5px;">
+                            <select id="pStatus" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <label>Status</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                    <button type="button" class="btn-secondary" id="cancelPromoBtn" style="padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid var(--admin-border); background: white; color: var(--admin-text); transition: 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='white'">Cancel</button>
+                    <button type="submit" class="btn-primary" style="padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; background: var(--admin-primary); color: white; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); transition: 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">Save Promo Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Specific Script -->
+    <script src="/js/admin/discounts.js"></script>
+    <script src="/js/admin/admin-common.js"></script>
+</body>
+</html>

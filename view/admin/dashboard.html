@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SoftHub</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Common Admin Styles -->
+    <link rel="stylesheet" href="/css/admin/admin-common.css">
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <script>
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <a href="/view/admin/dashboard.html" class="sidebar-header" style="text-decoration:none;">
+            <div class="admin-logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="admin-logo-text">Soft-<span class="admin-logo-highlight">Hub</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="/view/admin/dashboard.html" class="nav-item active">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+            <a href="/view/admin/software.html" class="nav-item">
+                <i class="fa-solid fa-box-open"></i> <span>Software</span>
+            </a>
+            <a href="/view/admin/discounts.html" class="nav-item">
+                <i class="fa-solid fa-tags"></i> <span>Discounts</span>
+            </a>
+            <a href="/view/admin/reviews.html" class="nav-item">
+                <i class="fa-solid fa-star"></i> <span>Reviews</span>
+            </a>
+            <a href="/view/admin/orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> <span>Orders</span>
+            </a>
+            <a href="/view/admin/tickets.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i> <span>Tickets</span>
+            </a>
+            <a href="/view/admin/users.html" class="nav-item">
+                <i class="fa-solid fa-users"></i> <span>Users</span>
+            </a>
+            <a href="/view/admin/settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/view/user/home.html" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </div>
+            </div>
+            <div class="topbar-profile">
+                    <div class="profile-info">
+                        <div class="profile-name">Super Admin</div>
+                        <div class="profile-role">Manage System</div>
+                    </div>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+            <h1 class="page-title">Dashboard Overview</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(37,99,235,0.2) 100%); color: var(--admin-primary);">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Users</h3>
+                        <p class="stat-number">1,245</p>
+                        <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +12% this week</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(5,150,105,0.2) 100%); color: #10b981;">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Active Software</h3>
+                        <p class="stat-number">142</p>
+                        <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +3 this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(217,119,6,0.2) 100%); color: #f59e0b;">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-number">₹8,45,200</p>
+                        <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +8% this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(220,38,38,0.2) 100%); color: #ef4444;">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Pending Orders</h3>
+                        <p class="stat-number">18</p>
+                        <span class="stat-trend negative"><i class="fa-solid fa-arrow-trend-down"></i> Needs attention</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-section">
+                <h2>Recent Purchases</h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>User</th>
+                                <th>Software</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody">
+                            <!-- Populated by dashboard.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Page Specific Script -->
+    <script src="/js/admin/dashboard.js"></script>
+    <script src="/js/admin/admin-common.js"></script>
+</body>
+</html>

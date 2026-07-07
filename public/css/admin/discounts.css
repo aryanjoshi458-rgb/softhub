@@ -1,0 +1,11 @@
+/* Discounts Specific Styles */
+.promo-code-badge {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--admin-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px dashed var(--admin-primary);
+}

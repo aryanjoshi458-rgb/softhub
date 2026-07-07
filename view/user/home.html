@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft-Hub</title>
+    <!-- Include FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">
+                <div class="logo-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span class="logo-text">Soft-<span class="logo-highlight">Hub</span></span>
+            </a>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search software...">
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="/" class="active">Home</a>
+            <a href="/all-software">All Software</a>
+            <a href="/categories">Categories</a>
+            <a href="/orders">My Orders</a>
+        </div>
+        <div class="nav-right">
+            <div class="cart-icon" id="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <button class="btn-login">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Top Categories Header -->
+        <div class="section-header">
+            <h2>Top Categories</h2>
+            <a href="/categories" class="view-all">View All</a>
+        </div>
+
+        <!-- Top Categories Grid -->
+        <div class="categories-grid" id="categories-container">
+            <a href="/all-software?category=Data-Management" class="category-card" style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#e0e7ff; color:#4f46e5;"><i class="fa-solid fa-database"></i></div>
+                <h3>Data Management</h3>
+                <p>10 Software</p>
+            </a>
+
+            <a href="/all-software?category=Billing" class="category-card" style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#ecfdf5; color:#059669;"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <h3>Billing Software</h3>
+                <p>8 Software</p>
+            </a>
+            <a href="/all-software?category=Windows" class="category-card" style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#e0f2fe; color:#0284c7;"><i
+                        class="fa-brands fa-windows"></i></div>
+                <h3>Windows</h3>
+                <p>24 Software</p>
+            </a>
+
+            <a href="/all-software?category=Security" class="category-card"
+                style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#dcfce7; color:#16a34a;"><i
+                        class="fa-solid fa-shield-halved"></i></div>
+                <h3>Security</h3>
+                <p>18 Software</p>
+            </a>
+
+            <a href="/all-software?category=Office" class="category-card" style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#ffedd5; color:#ea580c;"><i
+                        class="fa-solid fa-file-word"></i></div>
+                <h3>Office</h3>
+                <p>20 Software</p>
+            </a>
+
+            <a href="/all-software?category=Multimedia" class="category-card"
+                style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#fef08a; color:#ca8a04;"><i class="fa-solid fa-play"></i>
+                </div>
+                <h3>Multimedia</h3>
+                <p>15 Software</p>
+            </a>
+
+            <a href="/all-software?category=Developer Tools" class="category-card"
+                style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#f3e8ff; color:#9333ea;"><i class="fa-solid fa-code"></i>
+                </div>
+                <h3>Developer Tools</h3>
+                <p>22 Software</p>
+            </a>
+
+            <a href="/all-software?category=Utilities" class="category-card"
+                style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#f1f5f9; color:#475569;"><i class="fa-solid fa-wrench"></i>
+                </div>
+                <h3>Utilities</h3>
+                <p>17 Software</p>
+            </a>
+
+            <a href="/all-software?category=Design" class="category-card" style="text-decoration:none; color:inherit;">
+                <div class="cat-icon-wrap" style="background:#fce7f3; color:#db2777;"><i
+                        class="fa-solid fa-palette"></i></div>
+                <h3>Design</h3>
+                <p>13 Software</p>
+            </a>
+        </div>
+
+        <!-- Popular Software Header -->
+        <div class="section-header">
+            <h2>Popular Software</h2>
+            <a href="/all-software" class="view-all">View All</a>
+        </div>
+
+        <!-- Popular Software Grid -->
+        <div class="software-grid" id="software-container">
+            <!-- Software cards will be injected here by JS -->
+        </div>
+
+
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <div class="badge">
+                <i class="fa-solid fa-download badge-icon"></i>
+                <div class="badge-text">
+                    <h4>Instant Download</h4>
+                    <p>Get your software instantly</p>
+                </div>
+            </div>
+            <div class="badge">
+                <i class="fa-solid fa-shield-check badge-icon"></i>
+                <div class="badge-text">
+                    <h4>100% Safe & Secure</h4>
+                    <p>All software tested and safe</p>
+                </div>
+            </div>
+            <div class="badge">
+                <i class="fa-regular fa-credit-card badge-icon"></i>
+                <div class="badge-text">
+                    <h4>Secure Payment</h4>
+                    <p>Multiple payment methods</p>
+                </div>
+            </div>
+            <div class="badge">
+                <i class="fa-solid fa-headset badge-icon"></i>
+                <div class="badge-text">
+                    <h4>24/7 Support</h4>
+                    <p>We are here to help you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <div class="logo-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="logo-text" style="color: white;">Soft-<span class="logo-highlight">Hub</span></span>
+                </a>
+                <p>Soft-Hub is your one-stop destination for premium software. Safe downloads, genuine licenses and
+                    excellent support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/all-software">All Software</a></li>
+                    <li><a href="/categories">Categories</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/all-software?category=Windows">Windows</a></li>
+                    <li><a href="/all-software?category=Security">Security</a></li>
+                    <li><a href="/all-software?category=Office">Office</a></li>
+                    <li><a href="/all-software?category=Design">Design</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="/orders">My Orders</a></li>
+                    <li><a href="/refund">Refund Policy</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/support">Support Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p style="color:#94a3b8; font-size:14px; margin-bottom:10px;">Subscribe to get the latest deals and
+                    updates.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+                <h4 style="margin-top:20px;">Payment Methods</h4>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                    <i class="fa-brands fa-google-pay"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Soft-Hub. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <span><i class="fa-solid fa-shield-halved"></i> 100% Secure</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-lock"></i> Privacy Protected</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-certificate"></i> Genuine Software</span>
+            </div>
+            <p>Made with ❤️ in India</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar & Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <button class="btn-buy" style="width:100%">Checkout</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Login Modal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+    <div class="modal-overlay" id="loginModalOverlay">
+        <div class="login-modal">
+            <button class="close-modal" id="closeLoginModal"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="login-tabs">
+                <button class="login-tab active" data-target="userForm">User</button>
+                <button class="login-tab" data-target="adminForm">Admin</button>
+            </div>
+
+            <div class="login-header">
+                <h2 id="loginTitle">Welcome to Soft-Hub</h2>
+                <p id="loginSubtitle">Enter mobile number to continue</p>
+            </div>
+
+            <div class="form-container">
+                <!-- User Form -->
+                <form id="userForm" class="login-form active-form">
+                    <div class="phone-input-wrapper floating-group" id="phoneGroup">
+                        <input type="tel" id="mobileNumber" class="mobile-input-new" placeholder=" " maxlength="10"
+                            required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        <label class="floating-label" id="phoneLabel">Mobile Number</label>
+                    </div>
+                    <button type="submit" class="full-width-btn">Continue</button>
+                </form>
+
+                <!-- Admin Form -->
+                <form id="adminForm" class="login-form hidden-form">
+                    <div class="input-wrapper floating-group">
+                        <input type="text" id="adminId" class="custom-input" placeholder=" " required>
+                        <label class="floating-label admin-label">Username</label>
+                    </div>
+                    <div class="input-wrapper floating-group" style="margin-top: 20px;">
+                        <input type="password" id="adminPassword" class="custom-input" placeholder=" " required>
+                        <label class="floating-label admin-label">Password</label>
+                    </div>
+                    <button type="submit" class="full-width-btn"
+                        style="background: var(--navy); margin-top: 10px;">Login as Admin</button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <p>By continuing, you agree to Soft-Hub's <a href="/privacy">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script src="/js/home.js"></script>
+</body>
+
+</html>

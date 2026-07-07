@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Reviews | Soft-Hub</title>
+    <!-- Include FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/reviews.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/" class="logo">
+                <div class="logo-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span class="logo-text">Soft-<span class="logo-highlight">Hub</span></span>
+            </a>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search software...">
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/all-software">All Software</a>
+            <a href="/categories">Categories</a>
+            <a href="/orders">My Orders</a>
+        </div>
+        <div class="nav-right">
+            <div class="cart-icon" id="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+            <button class="btn-login">Login</button>
+        </div>
+    </nav>
+
+    <!-- Slim Dark Breadcrumb -->
+    <div class="page-header-dark" style="padding: 15px 0;">
+        <div class="container" style="padding: 0;">
+            <div class="breadcrumb" style="margin: 0;">
+                <a href="/">Home</a><span>&gt;</span><span class="current">All Reviews</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Reviews Container -->
+    <div class="container reviews-page-container">
+        <!-- Page Title & Summary -->
+        <div class="reviews-header">
+            <h1 style="font-size: 28px; color: var(--navy); margin-bottom: 5px;">All Reviews</h1>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 0;" id="showing-text">Showing 1 to 10 of 342 reviews</p>
+        </div>
+
+        <div class="reviews-layout">
+            <!-- Sidebar (Filters) -->
+            <aside class="reviews-sidebar">
+                <h3 class="filter-heading">Filters</h3>
+                
+                <div class="filter-section">
+                    <h4>Rating</h4>
+                    <label class="checkbox-label"><input type="checkbox" value="5"> <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 5.0 (180)</label>
+                    <label class="checkbox-label"><input type="checkbox" value="4"> <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span> 4.0 & up (98)</label>
+                    <label class="checkbox-label"><input type="checkbox" value="3"> <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></span> 3.0 & up (42)</label>
+                    <label class="checkbox-label"><input type="checkbox" value="2"> <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></span> 2.0 & up (15)</label>
+                    <label class="checkbox-label"><input type="checkbox" value="1"> <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></span> 1.0 & up (7)</label>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Software</h4>
+                    <select id="filter-software" class="filter-select">
+                        <option value="all">All Software</option>
+                        <!-- Options injected by JS -->
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Sort By</h4>
+                    <select id="sort-reviews" class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="highest">Highest Rated</option>
+                        <option value="lowest">Lowest Rated</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Verified Purchase</h4>
+                    <label class="checkbox-label"><input type="checkbox" id="filter-verified"> Verified Only (245)</label>
+                </div>
+
+                <button class="btn-primary full-width-btn" style="margin-top: 10px;">Apply Filters</button>
+                <button class="btn-clear" style="margin-top: 10px; width: 100%;"><i class="fa-solid fa-rotate-right"></i> Clear Filters</button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="reviews-main">
+                <!-- Overall Ratings Card -->
+                <div class="overall-ratings-card">
+                    <div class="rating-number">
+                        <h2 id="overall-score">4.8</h2>
+                        <div class="stars overall-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p id="total-reviews-count">Based on 342 reviews</p>
+                    </div>
+                    
+                    <div class="rating-bars" id="rating-bars-container">
+                        <!-- Bars injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Review List -->
+                <div class="reviews-list" id="reviews-list-container">
+                    <!-- Cards injected by JS -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn"><i class="fa-solid fa-angle-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <span style="color:var(--text-light); margin:0 5px;">...</span>
+                    <button class="page-btn">35</button>
+                    <button class="page-btn"><i class="fa-solid fa-angle-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <div class="logo-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="logo-text" style="color: white;">Soft-<span class="logo-highlight">Hub</span></span>
+                </a>
+                <p>Soft-Hub is your one-stop destination for premium software. Safe downloads, genuine licenses and excellent support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/all-software">All Software</a></li>
+                    <li><a href="/categories">Categories</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="/all-software?category=Windows">Windows</a></li>
+                    <li><a href="/all-software?category=Security">Security</a></li>
+                    <li><a href="/all-software?category=Office">Office</a></li>
+                    <li><a href="/all-software?category=Design">Design</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="/orders">My Orders</a></li>
+                    <li><a href="/refund">Refund Policy</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/support">Support Center</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p style="color:#94a3b8; font-size:14px; margin-bottom:10px;">Subscribe to get the latest deals and updates.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+                <h4 style="margin-top:20px;">Payment Methods</h4>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                    <i class="fa-brands fa-google-pay"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Soft-Hub. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <span><i class="fa-solid fa-shield-halved"></i> 100% Secure</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-lock"></i> Privacy Protected</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-certificate"></i> Genuine Software</span>
+            </div>
+            <p>Made with ❤️ in India</p>
+        </div>
+    </footer>
+
+    <!-- Include Javascript -->
+    <script src="/js/reviews.js"></script>
+</body>
+</html>

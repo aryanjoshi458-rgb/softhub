@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | SoftHub Admin</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Common Admin Styles -->
+    <link rel="stylesheet" href="/css/admin/admin-common.css">
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="/css/admin/settings.css">
+    <script>
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <a href="/view/admin/dashboard.html" class="sidebar-header" style="text-decoration:none;">
+            <div class="admin-logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="admin-logo-text">Soft-<span class="admin-logo-highlight">Hub</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="/view/admin/dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            </a>
+            <a href="/view/admin/software.html" class="nav-item">
+                <i class="fa-solid fa-box-open"></i> <span>Software</span>
+            </a>
+            <a href="/view/admin/discounts.html" class="nav-item">
+                <i class="fa-solid fa-tags"></i> <span>Discounts</span>
+            </a>
+            <a href="/view/admin/reviews.html" class="nav-item">
+                <i class="fa-solid fa-star"></i> <span>Reviews</span>
+            </a>
+            <a href="/view/admin/orders.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> <span>Orders</span>
+            </a>
+            <a href="/view/admin/tickets.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i> <span>Tickets</span>
+            </a>
+            <a href="/view/admin/users.html" class="nav-item">
+                <i class="fa-solid fa-users"></i> <span>Users</span>
+            </a>
+            <a href="/view/admin/settings.html" class="nav-item active">
+                <i class="fa-solid fa-gear"></i> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/view/user/home.html" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search settings...">
+            </div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </div>
+            </div>
+            <div class="topbar-profile">
+                    <div class="profile-info">
+                        <div class="profile-name">Super Admin</div>
+                        <div class="profile-role">Manage System</div>
+                    </div>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="admin-content">
+            <h1 class="page-title">System Settings</h1>
+
+            <div class="settings-grid">
+                
+                <!-- Reset User Site Card -->
+                <div class="settings-card user-reset">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">
+                            <i class="fa-solid fa-users-slash"></i>
+                        </div>
+                        <div class="settings-title">
+                            <h3>Reset User Site</h3>
+                            <p>Clears all local user data including carts, orders, active sessions, and addresses.</p>
+                        </div>
+                    </div>
+                    <div class="settings-card-body">
+                        <p class="warning-text"><i class="fa-solid fa-triangle-exclamation"></i> Warning: This action cannot be undone. Users will need to log in again.</p>
+                        <button class="btn-reset" onclick="openResetModal('user')">Reset User Data</button>
+                    </div>
+                </div>
+
+                <!-- Reset Admin Site Card -->
+                <div class="settings-card admin-reset">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="settings-title">
+                            <h3>Reset Admin Site</h3>
+                            <p>Clears the backend database including the software catalog and all product reviews.</p>
+                        </div>
+                    </div>
+                    <div class="settings-card-body">
+                        <p class="warning-text"><i class="fa-solid fa-triangle-exclamation"></i> Warning: This action permanently deletes all backend data.</p>
+                        <button class="btn-reset btn-danger" onclick="openResetModal('admin')">Reset Admin Database</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Reset Confirmation Modal -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="reset-modal-box">
+            <button class="close-modal" onclick="closeResetModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="modalTitle">Confirm Reset</h2>
+            <p id="modalDesc">Please type the confirmation code below to proceed.</p>
+            
+            <div class="captcha-box" id="captchaBox">4912</div>
+            
+            <div class="input-group">
+                <input type="text" id="captchaInput" placeholder="Enter code here" maxlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+
+            <button class="btn-confirm-reset" id="btnConfirmReset" disabled>Confirm Reset</button>
+        </div>
+    </div>
+
+    <!-- Page Specific Script -->
+    <script src="/js/admin/settings.js"></script>
+    <script src="/js/admin/admin-common.js"></script>
+</body>
+</html>
